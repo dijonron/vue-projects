@@ -1,6 +1,6 @@
-import { http, HttpResponse } from 'msw'
+import type { Project } from '@/types/Project'
 
-const projects = [
+const mockProjects: Project[] = [
   {
     id: 'p-1',
     name: 'Marketing Website Redesign',
@@ -22,27 +22,44 @@ const projects = [
     owner: 'Grace',
     createdAt: '2024-03-09T18:45:00Z',
   },
+  {
+    id: 'p-4',
+    name: 'Gamification Feature',
+    status: 'archived',
+    owner: 'Grace',
+    createdAt: '2024-03-09T18:45:00Z',
+  },
 ]
 
-export const handlers = [
-  http.get('https://api.example.com/projects', () => {
-    return HttpResponse.json(projects, { status: 200 })
-  }),
+export const getProjects = async (): Promise<Project[]> => {
+  await new Promise((resolve) => setTimeout(resolve, 2000))
 
-  http.get('https://api.example.com/projects/:id', ({ params }) => {
-    const project = projects.find((p) => p.id === params.id)
+  if (Math.random() < 0.2) {
+    throw new Error('Unexpected server error occurred while fetching projects.')
+  }
 
-    if (!project) {
-      return HttpResponse.json({ message: 'Project not found' }, { status: 404 })
-    }
+  return mockProjects
+}
 
-    return HttpResponse.json(
-      {
-        ...project,
-        description: 'This is a mock project used for the projects api.',
-        tags: ['example', 'mock', 'test'],
-      },
-      { status: 200 },
-    )
-  }),
-]
+// export const handlers = [
+//   http.get('https://api.example.com/projects', () => {
+//     return HttpResponse.json(projects, { status: 200 })
+//   }),
+
+//   http.get('https://api.example.com/projects/:id', ({ params }) => {
+//     const project = projects.find((p) => p.id === params.id)
+
+//     if (!project) {
+//       return HttpResponse.json({ message: 'Project not found' }, { status: 404 })
+//     }
+
+//     return HttpResponse.json(
+//       {
+//         ...project,
+//         description: 'This is a mock project used for the projects api.',
+//         tags: ['example', 'mock', 'test'],
+//       },
+//       { status: 200 },
+//     )
+//   }),
+// ]

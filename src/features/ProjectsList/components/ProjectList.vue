@@ -33,10 +33,11 @@ const handleSearch = (e: string) => {
       </button>
     </div>
 
-    <div v-else-if="data && data.length === 0">No projects found.</div>
-
-    <div v-else class="max-w-4xl m-auto">
+    <div v-else-if="data" class="max-w-4xl m-auto">
       <SearchBar @submitSearch="(e: string) => handleSearch(e)" />
+      <p v-if="filtered.length === 0" class="text-center text-gray-600 mt-8">
+        No projects found matching "{{ search }}"
+      </p>
       <ProjectCard v-for="project in filtered" :key="project.id" :project="project" />
     </div>
   </div>

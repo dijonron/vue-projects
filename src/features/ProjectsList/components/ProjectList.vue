@@ -2,8 +2,21 @@
 import { useProjectsList } from '../composables/useProjectsList'
 import { Loader2 } from 'lucide-vue-next'
 import ProjectCard from '@/features/ProjectCard/components/ProjectCard.vue'
+import SearchBar from './SearchBar.vue'
+import { computed, ref } from 'vue'
 
 const { data, error, isError, isPending, refetch } = useProjectsList()
+const search = ref('')
+
+const filtered = computed(() => {
+  if (!data.value) return []
+  if (!search.value.trim()) return data.value
+  return data.value.filter((p) => p.name.toLowerCase().includes(search.value.toLowerCase()))
+})
+
+const handleSearch = (e: string) => {
+  search.value = e
+}
 </script>
 
 <template>
@@ -23,7 +36,8 @@ const { data, error, isError, isPending, refetch } = useProjectsList()
     <div v-else-if="data && data.length === 0">No projects found.</div>
 
     <div v-else class="max-w-4xl m-auto">
-      <ProjectCard v-for="project in data" :key="project.id" :project="project" />
+      <SearchBar @submitSearch="(e: string) => handleSearch(e)" />
+      <ProjectCard v-for="project in filtered" :key="project.id" :project="project" />
     </div>
   </div>
 </template>

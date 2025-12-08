@@ -1,6 +1,10 @@
+<script setup lang="ts">
+import ProjectList from '@/features/ProjectsList/components/ProjectList.vue'
+</script>
+
 <template>
-  <div>
+  <div class="p-6">
     <h1 class="headline-1">Welcome to the Projects Dashboard</h1>
-    <p class="body-1">Here you can find a list of all your projects.</p>
+    <ProjectList />
   </div>
 </template>

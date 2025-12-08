@@ -9,7 +9,7 @@
 }
 
 .button-primary {
-  @apply bg-amber-400 text-white px-4 py-2 rounded hover:bg-amber-500 transition cursor-pointer;
+  @apply bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 transition cursor-pointer;
 }
 
 .card {
@@ -17,5 +17,13 @@
 }
 
 .badge {
-  @apply flex flex-row items-center gap-2 text-sm font-medium rounded-full px-4 w-fit;
+  @apply flex flex-row items-center gap-2 text-sm font-medium rounded-full px-4 py-1 w-fit;
+}
+
+.skeleton {
+  @apply bg-gray-100 animate-pulse flex flex-col items-center gap-2 text-gray-400 rounded-lg w-full h-32 justify-center;
+}
+
+.page-container {
+  @apply mx-auto p-6;
 }

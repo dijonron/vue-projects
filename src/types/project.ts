@@ -6,4 +6,5 @@ export interface Project {
   status: Status
   owner: string
   createdAt: string
+  description: string
 }

@@ -1,4 +1,4 @@
-import type { Project } from '@/types/Project'
+import type { Project } from '@/types/project'
 
 const mockProjects: Project[] = [
   {
@@ -7,6 +7,8 @@ const mockProjects: Project[] = [
     status: 'active',
     owner: 'Alice',
     createdAt: '2024-01-14T09:30:00Z',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
   },
   {
     id: 'p-2',
@@ -14,6 +16,8 @@ const mockProjects: Project[] = [
     status: 'paused',
     owner: 'Bob',
     createdAt: '2024-02-02T15:20:00Z',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
   },
   {
     id: 'p-3',
@@ -21,13 +25,17 @@ const mockProjects: Project[] = [
     status: 'active',
     owner: 'Grace',
     createdAt: '2024-03-09T18:45:00Z',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
   },
   {
     id: 'p-4',
     name: 'Gamification Feature',
     status: 'archived',
-    owner: 'Grace',
-    createdAt: '2024-03-09T18:45:00Z',
+    owner: 'Mallory',
+    createdAt: '2022-03-09T18:45:00Z',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
   },
 ]
 
@@ -40,26 +48,3 @@ export const getProjects = async (): Promise<Project[]> => {
 
   return mockProjects
 }
-
-// export const handlers = [
-//   http.get('https://api.example.com/projects', () => {
-//     return HttpResponse.json(projects, { status: 200 })
-//   }),
-
-//   http.get('https://api.example.com/projects/:id', ({ params }) => {
-//     const project = projects.find((p) => p.id === params.id)
-
-//     if (!project) {
-//       return HttpResponse.json({ message: 'Project not found' }, { status: 404 })
-//     }
-
-//     return HttpResponse.json(
-//       {
-//         ...project,
-//         description: 'This is a mock project used for the projects api.',
-//         tags: ['example', 'mock', 'test'],
-//       },
-//       { status: 200 },
-//     )
-//   }),
-// ]

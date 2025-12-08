@@ -16,7 +16,7 @@ function toggleDetails() {
 </script>
 
 <template>
-  <div class="card">
+  <div class="card" data-testid="project-card">
     <span class="flex sm:flex-row flex-col sm:gap-4 justify-between">
       <h3 class="text-xl font-semibold mb-2">{{ project.name }}</h3>
       <ProjectStatusBadge :projectStatus="project.status" />

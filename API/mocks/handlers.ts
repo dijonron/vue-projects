@@ -42,9 +42,5 @@ const mockProjects: Project[] = [
 export const getProjects = async (): Promise<Project[]> => {
   await new Promise((resolve) => setTimeout(resolve, 2000))
 
-  if (Math.random() < 0.2) {
-    throw new Error('Unexpected server error occurred while fetching projects.')
-  }
-
   return mockProjects
 }

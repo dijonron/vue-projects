@@ -26,7 +26,12 @@ function toggleDetails() {
         <p>Owner: {{ project.owner }}</p>
         <p>Created At: {{ new Date(project.createdAt).toLocaleDateString() }}</p>
       </span>
-      <button class="button-primary mt-4" :aria-label="actionLabel" @click="toggleDetails">
+      <button
+        data-testid="toggle-details-button"
+        class="button-primary mt-4"
+        :aria-label="actionLabel"
+        @click="toggleDetails"
+      >
         {{ actionLabel }}
       </button>
     </div>

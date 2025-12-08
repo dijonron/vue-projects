@@ -27,8 +27,13 @@ const handleSearch = (e: string) => {
     </div>
 
     <div v-else-if="isError" class="flex flex-col gap-4 items-center text-red-600">
-      Error loading projects: {{ error?.message }}
-      <button class="w-32 button-primary" @click="() => refetch()" aria-labelledby="Retry">
+      <p data-testid="error-message">Error loading projects: {{ error?.message }}</p>
+      <button
+        data-testid="retry-button"
+        class="w-32 button-primary"
+        @click="() => refetch()"
+        aria-labelledby="Retry"
+      >
         Retry
       </button>
     </div>

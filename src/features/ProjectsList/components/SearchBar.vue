@@ -18,6 +18,7 @@ const emit = defineEmits<{
       aria-label="Search projects"
     />
     <button
+      data-testid="submit-search-button"
       @click="emit('submitSearch', searchQuery)"
       class="button-primary"
       aria-label="Submit search"
@@ -25,6 +26,7 @@ const emit = defineEmits<{
       Search
     </button>
     <button
+      data-testid="clear-search-button"
       @click="
         () => {
           searchQuery = ''

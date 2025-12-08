@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/vue-query'
 import { getProjects } from '../../../../API/mocks/handlers'
-import type { Project } from '@/types/Project'
+import type { Project } from '@/types/project'
 
 export function useProjectsList() {
   const query = useQuery<Project[]>({
